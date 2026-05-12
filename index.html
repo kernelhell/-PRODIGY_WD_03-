@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel" aria-labelledby="game-title">
+        <div class="topbar">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="8" width="48" height="48" rx="12"></rect>
+              <path d="M24 12v40M40 12v40M12 24h40M12 40h40"></path>
+              <circle cx="24" cy="24" r="5"></circle>
+              <path d="M36 36l8 8M44 36l-8 8"></path>
+            </svg>
+            <div>
+              <p class="eyebrow">Classic board game</p>
+              <h1 id="game-title">Tic Tac Toe</h1>
+            </div>
+          </div>
+
+          <div class="status-card" aria-live="polite">
+            <span>Round status</span>
+            <strong id="statusText">X to move</strong>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Tic-tac-toe board" data-testid="board">
+            <button class="cell" type="button" role="gridcell" data-cell data-index="0" data-testid="cell-0" aria-label="Cell 1"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="1" data-testid="cell-1" aria-label="Cell 2"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="2" data-testid="cell-2" aria-label="Cell 3"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="3" data-testid="cell-3" aria-label="Cell 4"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="4" data-testid="cell-4" aria-label="Cell 5"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="5" data-testid="cell-5" aria-label="Cell 6"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="6" data-testid="cell-6" aria-label="Cell 7"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="7" data-testid="cell-7" aria-label="Cell 8"></button>
+            <button class="cell" type="button" role="gridcell" data-cell data-index="8" data-testid="cell-8" aria-label="Cell 9"></button>
+          </div>
+          <div class="win-line" id="winLine" aria-hidden="true"></div>
+        </div>
+
+        <div class="actions">
+          <button class="button primary" type="button" id="restartButton">Restart round</button>
+          <button class="button" type="button" id="clearScoresButton">Clear scores</button>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="Game controls">
+        <section class="panel-section">
+          <h2>Match</h2>
+          <div class="segmented" role="group" aria-label="Game mode">
+            <button class="segment" type="button" data-mode="ai" aria-pressed="true">Vs AI</button>
+            <button class="segment" type="button" data-mode="two-player" aria-pressed="false">2 Players</button>
+          </div>
+        </section>
+
+        <section class="panel-section" id="aiOptions">
+          <h2>AI</h2>
+          <label class="field" for="difficultySelect">
+            <span>Difficulty</span>
+            <select id="difficultySelect">
+              <option value="smart">Smart</option>
+              <option value="casual">Casual</option>
+            </select>
+          </label>
+
+          <div class="mark-row">
+            <span>Play as</span>
+            <div class="segmented compact" role="group" aria-label="Choose your marker">
+              <button class="segment" type="button" data-mark="X" aria-pressed="true">X</button>
+              <button class="segment" type="button" data-mark="O" aria-pressed="false">O</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Score</h2>
+          <div class="score-grid">
+            <div class="score-card">
+              <span id="xScoreLabel">You (X)</span>
+              <strong id="xScore">0</strong>
+            </div>
+            <div class="score-card">
+              <span>Draws</span>
+              <strong id="drawScore">0</strong>
+            </div>
+            <div class="score-card">
+              <span id="oScoreLabel">AI (O)</span>
+              <strong id="oScore">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section note-section">
+          <p id="roundNote">Smart AI is playing O.</p>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
